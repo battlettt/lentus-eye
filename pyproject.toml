@@ -1,0 +1,23 @@
+[project]
+name = "lentus-eye"
+version = "0.1.0"
+description = "Solar LoRa nodes that warn of wildfire (smoke and heat) and flash floods (rising water), with reasons."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+gateway = ["pyserial>=3.5"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+lentus = "lentus.cli:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["lentus*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

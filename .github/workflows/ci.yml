@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@4.0.0
+          arduino-cli lib install "Adafruit MLX90640@1.1.2" "Adafruit MAX1704X@1.0.3" "RadioLib@8.0.0"
+      - run: arduino-cli compile --fqbn esp32:esp32:adafruit_feather_esp32s3 firmware/node
+      - run: arduino-cli compile --fqbn esp32:esp32:adafruit_feather_esp32s3 firmware/gateway
