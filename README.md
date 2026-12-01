@@ -93,7 +93,7 @@ Build Book.
 ## Safety
 
 **Never start a fire to test this.** Test the camera with a cup of hot water and the particle sensor with a
-blown-out match in a metal dish. The detectors were built and scored in the simulator. Lentus Eye is a
+puff of flour dust tapped near its inlet. The detectors were built and scored in the simulator. Lentus Eye is a
 student project, not a certified fire or flood warning system: an alert is a reason to look, and a missing
 alert is not a reason to relax.
 

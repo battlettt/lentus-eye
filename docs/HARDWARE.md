@@ -102,4 +102,4 @@ lentus gateway --serial /dev/cu.usbmodem1201 --config nodes.json
 ```
 
 Set `NODE_ID` in `firmware/node/node.ino` to a different number for every node first. Test the camera with a cup
-of hot water and the particle sensor with a blown-out match held below its inlet. Never test with real fire.
+of hot water and the particle sensor with a puff of flour dust tapped near its inlet. Never test with real fire.
